@@ -1,0 +1,42 @@
+/* Able Pack login page. Colors: ink #1f1f14, olive #a5a503 (from the company settings). */
+body.abp_login_body { background: #fff; color: #1f1f14; margin: 0; }
+.abp_login { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; font-family: "Helvetica Neue", Arial, sans-serif; }
+
+.abp_login_brand { background: #1f1f14; color: #fff; display: flex; flex-direction: column; justify-content: space-between; padding: 28px clamp(24px, 4vw, 40px); }
+.abp_login_logo { background: #fff; border-radius: 4px; padding: 6px 10px; width: max-content; line-height: 0; }
+.abp_login_logo img { width: 84px; height: auto; display: block; }
+.abp_login_hero h2 { margin: 0; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; letter-spacing: -0.015em; color: #fff; }
+.abp_login_hero h2::before { content: ""; display: block; width: 44px; height: 4px; background: #a5a503; margin-bottom: 20px; }
+.abp_login_hero p { margin: 12px 0 0; color: #d4d3c4; font-size: 16px; }
+.abp_login_foot { font-size: 13px; color: #b9b8a6; }
+
+.abp_login_form { display: flex; align-items: center; justify-content: center; padding: 40px 24px; }
+.abp_login_card { width: 100%; max-width: 360px; }
+.abp_login_card h1 { font-size: 28px; line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.01em; }
+.abp_login_sub { margin: 0 0 28px; color: #5b5b4c; font-size: 15px; }
+.abp_login_card label { font-size: 14px; font-weight: 600; }
+.abp_login_card .form-control { padding: 12px 14px; font-size: 16px; border: 1px solid #d9d8cc; border-radius: 4px; color: #1f1f14; }
+.abp_login_card .form-control:hover { border-color: #a9a898; }
+.abp_login_card .form-control:focus { outline: 3px solid #a5a503; outline-offset: 1px; border-color: #1f1f14; box-shadow: none; }
+.abp_login_card .btn-primary { background: #1f1f14; border-color: #1f1f14; color: #a5a503; font-weight: 700; font-size: 16px; padding: 13px 16px; border-radius: 4px; }
+.abp_login_card .btn-primary:hover { background: #2e2e1f; border-color: #2e2e1f; color: #a5a503; }
+.abp_login_card .btn-primary:active { background: #000; border-color: #000; }
+.abp_login_card .btn-primary:focus-visible, .abp_login_card a:focus-visible { outline: 3px solid #a5a503; outline-offset: 2px; box-shadow: none; }
+.abp_login_card a { color: #1f1f14; text-underline-offset: 3px; }
+
+.abp_login_card .mb-3:has(#password) { position: relative; }
+.abp_login_card #password { padding-right: 64px; }
+.abp_show_password { position: absolute; right: 4px; bottom: 4px; height: 42px; padding: 0 12px; border: 0; border-radius: 3px; background: transparent; color: #5b5b4c; font-size: 14px; font-weight: 600; cursor: pointer; }
+.abp_show_password:hover { background: #f0efe6; color: #1f1f14; }
+.abp_show_password:focus-visible { outline: 3px solid #a5a503; outline-offset: 1px; }
+
+@media (max-width: 760px) {
+    .abp_login { grid-template-columns: 1fr; min-height: 0; }
+    .abp_login_brand { gap: 28px; padding: 20px 24px; }
+    .abp_login_hero p, .abp_login_foot { display: none; }
+    .abp_login_hero h2 { font-size: 24px; }
+}
+
+/* Odoo's own login form is a 300px centered block; let it fill the card so it lines up with the heading. */
+.abp_login_card .oe_login_form { max-width: none; margin: 0; padding: 0; }
+.abp_login_card h1, .abp_login_hero h2 { font-weight: 700; }
